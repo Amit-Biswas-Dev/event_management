@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/output.css' %}" />
+    <title>Document</title>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-300 bg-cover bg-center bg-no-repeat" 
+  style="background-image: url('{% static 'images/x1.jpg' %}');">
+    <div class="px-2 py-1 border bg-yellow-300">
+        <a href="http://127.0.0.1:8000/create-event/" class="px-2 py-1 rounded bg-blue-500" >CREATE EVENT</a>
+    </div>
+    <div>
+        {% for task in tasks  %}
+            <ul>
+                <li>{{task.name}} {{task.category}} {{task.date}}</li>
+            </ul>
+        {% endfor %}
+    </div>
+</body>
+</html>

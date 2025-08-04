@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'css/output.css' %}" rel="stylesheet">
+
+    <title>Document</title>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-300 bg-cover bg-center bg-no-repeat" 
+  style="background-image: url('{% static 'images/x1.jpg' %}');">
+
+    <div class="mt-10 p-4 w-full max-w-5xl mx-auto bg-white rounded-xl shadow">
+  <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">All  CATEGORIES</h2>
+
+        <div>
+            <a href="http://127.0.0.1:8000/create-category/" class="px-2 py-1 rounded bg-blue-500">CREATE CATEGORY</a>
+        </div>
+
+  {% for task in tasks %}
+    <div class=" items-center py-4 border-b">
+      <!-- Event Name -->
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-green-500 flex items-center gap-4"></div>
+        <span class="font-medium text-gray-700">{{ task.name }}</span>
+        <a href="{% url 'update-category' task.id %}" class="px-2 py-1 rounded bg-green-500">Edit</a>
+        <form action="{% url 'delete-category' task.id %}" method='POST'>
+          {% csrf_token %}
+          <button type='submit' class="px-2 py-1 rounded bg-red-400">Delete</button>
+        </form>
+      </div>
+
+      <!-- Category -->
+      <div>
+        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-600 text-sm font-medium">
+          {{ task.description}}
+        </span>
+        
+      </div>
+
+      
+  {% empty %}
+    <p class="text-center text-gray-500 py-6">No events available at the moment.</p>
+  {% endfor %}
+</div>
+    
+</body>
+</html>
